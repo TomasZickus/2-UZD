@@ -3,7 +3,6 @@
 #include <iostream>
 #include <iomanip>
 #include <fstream>
-#include <sstream>
 #include <chrono>
 #include <algorithm>
 #include <vector>
@@ -15,8 +14,6 @@
 using std::cout;
 using std::left;
 using std::setw;
-using std::fixed;
-using std::setprecision;
 
 
 // Pagal naudojamą konteinerį parenkamas tinkamas rūšiavimo metodas.
@@ -121,37 +118,14 @@ MatavimoLaikai apdoroti_faila_impl(
     }
 
     Konteineris studentai;
-    std::string eilute;
 
+    std::string eilute;
     std::getline(fd, eilute); // Praleidžiama antraštė
 
-    while (std::getline(fd, eilute)) {
-        if (eilute.empty())
-            continue;
+    studentas A;
 
-        std::istringstream iss(eilute);
-
-        std::string var, pav;
-        std::vector<int> paz;
-        int pazymys;
-
-        if (iss >> var >> pav) {
-            while (iss >> pazymys)
-                paz.push_back(pazymys);
-
-            int egz = 0;
-
-            if (!paz.empty()) {
-                egz = paz.back();
-                paz.pop_back();
-            }
-
-            studentas A(var, pav, paz, egz);
-
-            A.paskaiciuoti_rezultatus();
-
-            studentai.push_back(std::move(A));
-        }
+    while (fd >> A) {
+        studentai.push_back(std::move(A));
     }
 
     fd.close();
@@ -312,26 +286,20 @@ MatavimoLaikai apdoroti_faila_impl(
 
     // Antraštės
     for (std::ofstream* fr : {&fr_vargsiukai, &fr_kietiakai}) {
-        *fr << left << setw(15) << "Vardas"
-            << setw(15) << "Pavarde"
-            << setw(17) << "Galutinis (Vid.)"
+        *fr << left << setw(15) << "Vardas" << "|"
+            << setw(15) << "Pavarde" << "|"
+            << setw(17) << "Galutinis (Vid.)" << "|"
             << setw(17) << "Galutinis (Med.)" << "\n";
     }
 
     // Vargšiukų išvedimas
     for (const studentas& A : vargsiukai) {
-        fr_vargsiukai << left << setw(15) << A.var()
-                      << setw(15) << A.pav()
-                      << setw(17) << fixed << setprecision(2) << A.rez()
-                      << setw(17) << A.rez_med() << "\n";
+        fr_vargsiukai << A << "\n";
     }
 
     // Kietiakų išvedimas
     for (const studentas& A : kietiaku_grupe) {
-        fr_kietiakai << left << setw(15) << A.var()
-                     << setw(15) << A.pav()
-                     << setw(17) << fixed << setprecision(2) << A.rez()
-                     << setw(17) << A.rez_med() << "\n";
+        fr_kietiakai << A << "\n";
     }
 
     fr_vargsiukai.close();
