@@ -5,7 +5,6 @@
 #include <list>
 #include <random>
 #include <fstream>
-#include <sstream>
 #include <array>
 #include <utility>
 
@@ -378,33 +377,16 @@ int main() {
         std::string eilute;
         std::getline(fd, eilute); // Praleidžiama antraštė
 
-        while (std::getline(fd, eilute)) {
-            if (eilute.empty())
-                continue;
+        studentas A;
 
-            std::istringstream iss(eilute);
+        while (fd >> A) {
+            studentai.push_back(std::move(A));
+        }
 
-            std::string var, pav;
-            std::vector<int> paz;
-            int pazymys;
-
-            if (iss >> var >> pav) {
-                while (iss >> pazymys)
-                    paz.push_back(pazymys);
-
-                int egz = 0;
-
-                if (!paz.empty()) {
-                    egz = paz.back();
-                    paz.pop_back();
-                }
-
-                studentas A(var, pav, paz, egz);
-
-                A.paskaiciuoti_rezultatus();
-
-                studentai.push_back(std::move(A));
-            }
+        // Patikrinama, ar skaitymas nenutrūko dėl netinkamų duomenų.
+        if (!fd.eof()) {
+            cout << "Failo duomenyse aptikta klaida!\n";
+            return 1;
         }
 
         fd.close();
@@ -499,8 +481,8 @@ int main() {
     cout << "\nStudentu rezultatai:\n";
     cout << std::string(plotis, '-') << "\n";
 
-    cout << "|" << left << setw(15) << "Pavarde"
-         << "|" << left << setw(15) << "Vardas"
+    cout << "|" << left << setw(15) << "Vardas"
+         << "|" << left << setw(15) << "Pavarde"
          << "|" << left << setw(17) << "Galutinis (Vid.)"
          << "|" << left << setw(17) << "Galutinis (Med.)"
          << "|\n";
@@ -508,12 +490,7 @@ int main() {
     cout << std::string(plotis, '-') << "\n";
 
     for (const studentas& A : studentai) {
-        cout << "|" << left << setw(15) << A.pav()
-             << "|" << left << setw(15) << A.var()
-             << "|" << left << setw(17) << fixed
-             << setprecision(2) << A.rez()
-             << "|" << left << setw(17) << A.rez_med()
-             << "|\n";
+        cout << "|" << A << "|\n";
     }
 
     cout << std::string(plotis, '-') << "\n";
