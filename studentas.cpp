@@ -78,7 +78,11 @@ studentas& studentas::operator=(studentas&& other) noexcept {
 
 
 // Destruktorius
-studentas::~studentas() = default;
+studentas::~studentas() {
+    var_.clear();
+    pav_.clear();
+    paz_.clear();
+}
 
 
 // Get'eriai
