@@ -226,6 +226,60 @@ void pasirinkti_testus() {
 }
 
 
+// Rule of Three demonstravimas
+void demonstruoti_rule_of_three() {
+    cout << "\n========================================\n";
+    cout << "RULE OF THREE DEMONSTRAVIMAS\n";
+    cout << "========================================\n";
+
+    {
+        // Pradinio objekto sukūrimas
+        studentas pradinis(
+            "Jonas",
+            "Jonaitis",
+            {8, 9, 10},
+            9
+        );
+
+        pradinis.paskaiciuoti_rezultatus();
+
+        cout << "\nPradinis objektas sukurtas.\n";
+
+
+        // 1. Kopijavimo konstruktoriaus demonstravimas
+        studentas kopija(pradinis);
+
+        cout << "\n1. Kopijavimo konstruktorius:\n";
+        cout << "Nukopijuotas studentas: "
+             << kopija.var() << " " << kopija.pav() << "\n";
+        cout << "Galutinis vidurkis: "
+             << kopija.rez() << "\n";
+
+
+        // 2. Kopijavimo priskyrimo operatoriaus demonstravimas
+        studentas priskirtas;
+
+        priskirtas = pradinis;
+
+        cout << "\n2. Kopijavimo priskyrimo operatorius:\n";
+        cout << "Priskirtas studentas: "
+             << priskirtas.var() << " "
+             << priskirtas.pav() << "\n";
+        cout << "Galutinis vidurkis: "
+             << priskirtas.rez() << "\n";
+
+
+        // 3. Destruktoriaus demonstravimas
+        cout << "\n3. Destruktorius:\n";
+        cout << "Objektai bus sunaikinti iseinant is sios srities.\n";
+    }
+
+    // Šioje vietoje visų trijų objektų destruktoriai jau iškviesti.
+    cout << "Objektu sritis baigesi. Destruktoriai automatiskai iskviesti.\n";
+}
+
+
+// Pagrindinė programos funkcija
 int main() {
     std::vector<studentas> studentai;
     std::list<studentas> studentai_list;
@@ -239,16 +293,24 @@ int main() {
     cout << "3 - Nuskaityti is failo\n";
     cout << "4 - Sugeneruoti 5 failus ir juos apdoroti\n";
     cout << "5 - Atlikti spartos testus su esamais failais\n";
+    cout << "6 - Demonstruoti Rule of Three\n";
     cout << "Jusu pasirinkimas: ";
 
     if (!(cin >> pasirinkimas) ||
-        pasirinkimas < 1 || pasirinkimas > 5) {
+        pasirinkimas < 1 || pasirinkimas > 6) {
         cout << "Neteisingas pasirinkimas.\n";
         return 1;
     }
 
     std::random_device rd;
     std::mt19937 gen(rd());
+
+
+    // 6 pasirinkimas: Rule of Three demonstravimas
+    if (pasirinkimas == 6) {
+        demonstruoti_rule_of_three();
+        return 0;
+    }
 
 
     // 4 pasirinkimas: failų generavimas ir apdorojimas
