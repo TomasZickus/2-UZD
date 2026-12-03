@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <iostream>
 
 class studentas {
 private:
@@ -44,6 +45,10 @@ public:
 
     // Rezultatų skaičiavimas
     void paskaiciuoti_rezultatus();
+
+    // Įvesties ir išvesties operatoriai
+    friend std::istream& operator>>(std::istream& is, studentas& s);
+    friend std::ostream& operator<<(std::ostream& os, const studentas& s);
 };
 
 #endif
