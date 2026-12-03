@@ -197,12 +197,12 @@ std::ostream& operator<<(std::ostream& os, const studentas& s) {
     std::ios::fmtflags ankstesnes_vl = os.flags();
     std::streamsize ankstesnis_tikslumas = os.precision();
     char ankstesnis_uzpildymas = os.fill();
-
+ 
     os << std::left
-       << std::setw(15) << s.var_
-       << std::setw(15) << s.pav_
+       << std::setw(15) << s.var_ << "|"
+       << std::setw(15) << s.pav_ << "|"
        << std::setw(17) << std::fixed
-       << std::setprecision(2) << s.rez_
+       << std::setprecision(2) << s.rez_ << "|"
        << std::setw(17) << s.rez_med_;
 
     // Atkuriami ankstesni išvesties srauto nustatymai.
