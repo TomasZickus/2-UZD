@@ -1,6 +1,9 @@
 #include "studentas.h"
+
 #include <algorithm>
 #include <utility>
+#include <sstream>
+#include <iomanip>
 
 
 // Numatytoji konstruktoriaus realizacija
@@ -143,4 +146,69 @@ void studentas::paskaiciuoti_rezultatus() {
     }
 
     rez_med_ = 0.4 * nd_mediana + 0.6 * egz_;
+}
+
+
+// Įvesties operatorius
+// Eilutės formatas: vardas pavarde ND1 ND2 ... egzaminas
+std::istream& operator>>(std::istream& is, studentas& s) {
+    std::string eilute;
+
+    if (!std::getline(is >> std::ws, eilute))
+        return is;
+
+    std::istringstream iss(eilute);
+
+    std::string var, pav;
+    std::vector<int> paz;
+    int pazymys;
+
+    if (!(iss >> var >> pav)) {
+        is.setstate(std::ios::failbit);
+        return is;
+    }
+
+    while (iss >> pazymys)
+        paz.push_back(pazymys);
+
+    // Paskutinis įvestas pažymys laikomas egzamino pažymiu.
+    if (paz.empty()) {
+        is.setstate(std::ios::failbit);
+        return is;
+    }
+
+    int egz = paz.back();
+    paz.pop_back();
+
+    s.var_ = var;
+    s.pav_ = pav;
+    s.paz_ = paz;
+    s.egz_ = egz;
+
+    s.paskaiciuoti_rezultatus();
+
+    return is;
+}
+
+
+// Išvesties operatorius
+std::ostream& operator<<(std::ostream& os, const studentas& s) {
+    // Išsaugomi ankstesni išvesties srauto nustatymai.
+    std::ios::fmtflags ankstesnes_vl = os.flags();
+    std::streamsize ankstesnis_tikslumas = os.precision();
+    char ankstesnis_uzpildymas = os.fill();
+
+    os << std::left
+       << std::setw(15) << s.var_
+       << std::setw(15) << s.pav_
+       << std::setw(17) << std::fixed
+       << std::setprecision(2) << s.rez_
+       << std::setw(17) << s.rez_med_;
+
+    // Atkuriami ankstesni išvesties srauto nustatymai.
+    os.flags(ankstesnes_vl);
+    os.precision(ankstesnis_tikslumas);
+    os.fill(ankstesnis_uzpildymas);
+
+    return os;
 }
