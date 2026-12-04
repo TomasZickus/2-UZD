@@ -7,6 +7,7 @@
 #include <fstream>
 #include <array>
 #include <utility>
+#include <exception>
 
 #include "studentas.h"
 #include "funkcijos.h"
@@ -17,6 +18,59 @@ using std::fixed;
 using std::left;
 using std::setprecision;
 using std::setw;
+
+
+// Patikrina, ar įvestas pažymys yra sveikasis skaičius nuo 1 iki 10.
+bool ivesti_pazymi(int& pazymys, const std::string& klausimas) {
+    while (true) {
+        std::string ivestis;
+
+        cout << klausimas;
+
+        if (!(cin >> ivestis))
+            return false;
+
+        try {
+            std::size_t poz = 0;
+            int reiksme = std::stoi(ivestis, &poz);
+
+            if (poz == ivestis.size() && reiksme >= 1 && reiksme <= 10) {
+                pazymys = reiksme;
+                return true;
+            }
+        }
+        catch (const std::exception&) {
+            // Įvestis nėra tinkamas sveikasis skaičius.
+        }
+
+        cout << "Neteisingas pazymys. Iveskite sveikaji skaiciu nuo 1 iki 10.\n";
+    }
+}
+
+
+// Pakartoja klausimą, kol įvedamas t arba n.
+bool klausti_t_n(const std::string& klausimas, bool& atsakymas) {
+    while (true) {
+        std::string ivestis;
+
+        cout << klausimas;
+
+        if (!(cin >> ivestis))
+            return false;
+
+        if (ivestis == "t" || ivestis == "T") {
+            atsakymas = true;
+            return true;
+        }
+
+        if (ivestis == "n" || ivestis == "N") {
+            atsakymas = false;
+            return true;
+        }
+
+        cout << "Neteisingas pasirinkimas. Iveskite t arba n.\n";
+    }
+}
 
 
 // Apdorojimo funkcijos tipas
@@ -283,7 +337,6 @@ int main() {
     std::vector<studentas> studentai;
     std::list<studentas> studentai_list;
 
-    char kl;
     int pasirinkimas;
 
     cout << "Pasirinkite veiksma:\n";
@@ -404,28 +457,51 @@ int main() {
             int egz = 0;
 
             cout << "\nIveskite varda: ";
-            cin >> var;
+            if (!(cin >> var)) {
+                cout << "\nNepavyko nuskaityti vardo. Programa baigiama.\n";
+                return 1;
+            }
 
             cout << "Iveskite pavarde: ";
-            cin >> pav;
+            if (!(cin >> pav)) {
+                cout << "\nNepavyko nuskaityti pavardes. Programa baigiama.\n";
+                return 1;
+            }
 
             if (pasirinkimas == 1) {
                 while (true) {
                     int pazymys;
 
-                    cout << "Iveskite namu darbo pazymi: ";
-                    cin >> pazymys;
+                    if (!ivesti_pazymi(
+                        pazymys,
+                        "Iveskite namu darbo pazymi (1-10): "
+                    )) {
+                        cout << "\nNepavyko nuskaityti pazymio. Programa baigiama.\n";
+                        return 1;
+                    }
+
                     paz.push_back(pazymys);
 
-                    cout << "Ar studentas turi dar pazymiu? t/n ";
-                    cin >> kl;
+                    bool dar_pazymiu;
+                    if (!klausti_t_n(
+                        "Ar studentas turi dar pazymiu? t/n ",
+                        dar_pazymiu
+                    )) {
+                        cout << "\nNepavyko nuskaityti atsakymo. Programa baigiama.\n";
+                        return 1;
+                    }
 
-                    if (kl == 'n' || kl == 'N')
+                    if (!dar_pazymiu)
                         break;
                 }
 
-                cout << "Iveskite egzamino pazymi: ";
-                cin >> egz;
+                if (!ivesti_pazymi(
+                    egz,
+                    "Iveskite egzamino pazymi (1-10): "
+                )) {
+                    cout << "\nNepavyko nuskaityti egzamino pazymio. Programa baigiama.\n";
+                    return 1;
+                }
             }
             else {
                 int kiek_nd;
@@ -466,10 +542,16 @@ int main() {
                      << "\n";
             }
 
-            cout << "Ar norite ivesti dar viena studenta? t/n ";
-            cin >> kl;
+            bool dar_studentu;
+            if (!klausti_t_n(
+                "Ar norite ivesti dar viena studenta? t/n ",
+                dar_studentu
+            )) {
+                cout << "\nNepavyko nuskaityti atsakymo. Programa baigiama.\n";
+                return 1;
+            }
 
-            if (kl == 'n' || kl == 'N')
+            if (!dar_studentu)
                 break;
         }
     }
