@@ -1,4 +1,4 @@
-# Programos v0.1 - v1.1 versijų release'ų aprašymas
+# Programos v0.1 - v1.2 versijų release'ų aprašymas
 **v0.1** – Duomenų nuskaitymas iš failo
 - Programa papildyta galimybe nuskaityti studentų duomenis iš tekstinio failo.
 - Studentai išvedami surūšiuoti pagal vardą arba pavardę, tvarkingai išlygiuojant rezultatų stulpelius.
@@ -25,6 +25,14 @@
 - Palyginama ankstesnės (struct) ir naujosios (class) programos versijų veikimo sparta, naudojant tą patį konteinerį, efektyviausią studentų skirstymo strategiją ir 100 000 bei 1 000 000 įrašų failus.
 - Atliekama eksperimentinė analizė, naudojant skirtingus kompiliatoriaus optimizavimo lygius (-O1, -O2, -O3), matuojant programos veikimo laiką ir vykdomųjų .exe failų dydžius.
 - Gauti tyrimų rezultatai pateikiami ir pakomentuojami README.md faile. Parengiama nauja repozitorija, išsaugant ankstesnio darbo Git istoriją, ir sukuriamas v1.1 leidimas (release).
+
+**v1.2** - Rule of Three ir įvesties / išvesties operatorių realizacija
+
+- Rule of Three – realizuoti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius. Taip pat atskirai realizuoti ir perkėlimo konstruktorius bei perkėlimo priskyrimo operatorius.
+- Metodų demonstravimas – meniu pridėta atskira parinktis, leidžianti pademonstruoti kopijavimo konstruktoriaus, kopijavimo priskyrimo operatoriaus ir destruktoriaus veikimą.
+- Įvesties operatorius – realizuotas studento duomenų nuskaitymas iš failo. Tikrinamas duomenų formatas ir pažymių tinkamumas (1–10 intervalas).
+- Išvesties operatorius – realizuotas studento duomenų išvedimas į ekraną ir rezultatų failus, tvarkingai išlygiuojant rezultatus.
+- Programos atnaujinimas – pritaikyti nauji operatoriai ir perkėlimo metodai įprastame programos veikime, įskaitant duomenų nuskaitymą, perkėlimą į konteinerius ir rezultatų įrašymą į failus.
 
 # Programos įdiegimas ir kompiliavimas
 
