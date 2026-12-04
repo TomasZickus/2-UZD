@@ -1,4 +1,4 @@
-# Programos v0.1 - v1.2 versijų release'ų aprašymas
+# Programos v0.1 - v1.5 versijų release'ų aprašymas
 **v0.1** – Duomenų nuskaitymas iš failo
 - Programa papildyta galimybe nuskaityti studentų duomenis iš tekstinio failo.
 - Studentai išvedami surūšiuoti pagal vardą arba pavardę, tvarkingai išlygiuojant rezultatų stulpelius.
@@ -33,6 +33,14 @@
 - Įvesties operatorius – realizuotas studento duomenų nuskaitymas iš failo. Tikrinamas duomenų formatas ir pažymių tinkamumas (1–10 intervalas).
 - Išvesties operatorius – realizuotas studento duomenų išvedimas į ekraną ir rezultatų failus, tvarkingai išlygiuojant rezultatus.
 - Programos atnaujinimas – pritaikyti nauji operatoriai ir perkėlimo metodai įprastame programos veikime, įskaitant duomenų nuskaitymą, perkėlimą į konteinerius ir rezultatų įrašymą į failus.
+
+**v1.5** – Abstrakčiosios klasės ir paveldėjimo realizacija
+
+- Abstrakčioji bazinė klasė – sukurta abstrakti `Zmogus` klasė, sauganti bendrus žmogaus duomenis: vardą ir pavardę. Abstraktumas užtikrinamas grynąja virtualiąja funkcija `paskaiciuoti_rezultatus()`.
+- Paveldėjimas – sukurta išvestinė `studentas` klasė, paveldinti `Zmogus` klasės savybes ir papildomai sauganti studento pažymius bei galutinius rezultatus.
+- Abstrakčiosios klasės demonstravimas – programoje pridėta demonstracija, parodanti, kad tiesiogiai sukurti `Zmogus` klasės objekto negalima.
+- Rule of Three palaikymas – išsaugoti v1.2 versijoje realizuoti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktoriai, pritaikant juos atnaujintai klasių struktūrai.
+- Programos funkcionalumo išsaugojimas – atnaujinta klasių struktūra, išlaikant ankstesnės v1.2 versijos programos veikimo logiką ir funkcionalumą.
 
 # Programos įdiegimas ir kompiliavimas
 
@@ -270,16 +278,34 @@ Studentų rezultatai gali būti išvedami dviem būdais:
 
 Taigi, perdengti įvesties ir išvesties operatoriai naudojami ne tik atskirai, bet ir įprastame programos veikime, kai duomenys nuskaitomi iš failų arba išvedami į ekraną bei kitus failus.
 
-# v1.3 versija
+# v1.5 versija
+## Paveldėjimas ir abstrakčiosios klasės realizacija
+
+### Klasių struktūra ir paveldėjimas
+
+Programoje vietoje vienos `studentas` klasės realizuotos dvi klasės: abstrakčioji bazinė klasė `Zmogus` ir iš jos išvestinė klasė `studentas`.
+
+- **`Zmogus`** – abstrakčioji bazinė klasė, skirta bendriems žmogaus duomenims (vardui ir pavardei) saugoti. Joje taip pat apibrėžta grynoji virtualioji funkcija `paskaiciuoti_rezultatus()`.
+- **`studentas`** – išvestinė klasė, paveldinti `Zmogus` klasės duomenis ir funkcionalumą bei papildomai sauganti studento pažymius ir galutinius rezultatus.
 
 | Klasė | Paskirtis | Paveldėjimas | Pagrindiniai metodai |
 |---|---|---|---|
 | **Zmogus** | Abstrakti bazinė klasė, sauganti bendrus žmogaus duomenis – vardą ir pavardę. | Bazinė klasė. | `var()`, `pav()`, `nustatyti_varda()`, `nustatyti_pavarde()`, grynoji virtualioji funkcija `paskaiciuoti_rezultatus()`. |
 | **studentas** | Išvestinė klasė, sauganti studento duomenis – pažymius, egzamino įvertinimą ir galutinius rezultatus. | Paveldi klasę `Zmogus`. | `paz()`, `egz()`, `rez()`, `rez_med()`, `paskaiciuoti_rezultatus()`. Taip pat realizuoja kopijavimo ir perkėlimo konstruktorius, priskyrimo operatorius bei destruktorių. |
 
+### Abstrakčiosios klasės veikimo demonstracija
+
+`Zmogus` klasė yra abstrakčioji, todėl tiesiogiai sukurti jos objekto negalima. Tai užtikrinama apibrėžiant grynąją virtualiąją funkciją `paskaiciuoti_rezultatus()`, kuri realizuojama išvestinėje `studentas` klasėje.
+
 <img width="1047" height="216" alt="image" src="https://github.com/user-attachments/assets/9bb2cec7-a93e-4ef2-959b-8ea0941e83ca" />
 
 *Bandymas sukurti abstrakčios bazinės klasės objektą (demonstracija)*
+
+### Rule of Three metodų palaikymas
+
+Pakeitus klasių struktūrą, išsaugotas ir ankstesnėje versijoje realizuotas Rule of Three funkcionalumas. `studentas` klasė toliau palaiko kopijavimo konstruktorių, kopijavimo priskyrimo operatorių ir destruktorių.
+
+Taip pat realizuoti perkėlimo konstruktorius ir perkėlimo priskyrimo operatorius, leidžiantys efektyviau perkelti objekto duomenis, išvengiant nereikalingo jų kopijavimo.
 
 <img width="595" height="377" alt="image" src="https://github.com/user-attachments/assets/06ec65c2-1a65-4a3b-8fec-ecb2fc897abe" />
 
