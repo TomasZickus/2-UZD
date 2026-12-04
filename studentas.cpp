@@ -9,7 +9,7 @@
 
 // Numatytoji konstruktoriaus realizacija
 studentas::studentas()
-    : egz_(0), rez_(0), rez_med_(0) {
+    : Zmogus(), egz_(0), rez_(0), rez_med_(0) {
 }
 
 
@@ -20,8 +20,7 @@ studentas::studentas(
     const std::vector<int>& paz,
     int egz
 )
-    : var_(var),
-      pav_(pav),
+    : Zmogus(var, pav),
       paz_(paz),
       egz_(egz),
       rez_(0),
@@ -31,8 +30,7 @@ studentas::studentas(
 
 // Kopijavimo konstruktorius
 studentas::studentas(const studentas& other)
-    : var_(other.var_),
-      pav_(other.pav_),
+    : Zmogus(other),
       paz_(other.paz_),
       egz_(other.egz_),
       rez_(other.rez_),
@@ -42,8 +40,7 @@ studentas::studentas(const studentas& other)
 
 // Perkėlimo konstruktorius
 studentas::studentas(studentas&& other) noexcept
-    : var_(std::move(other.var_)),
-      pav_(std::move(other.pav_)),
+    : Zmogus(std::move(other)),
       paz_(std::move(other.paz_)),
       egz_(other.egz_),
       rez_(other.rez_),
@@ -54,8 +51,8 @@ studentas::studentas(studentas&& other) noexcept
 // Kopijavimo priskyrimo operatorius
 studentas& studentas::operator=(const studentas& other) {
     if (this != &other) {
-        var_ = other.var_;
-        pav_ = other.pav_;
+        Zmogus::operator=(other);
+
         paz_ = other.paz_;
         egz_ = other.egz_;
         rez_ = other.rez_;
@@ -69,8 +66,8 @@ studentas& studentas::operator=(const studentas& other) {
 // Perkėlimo priskyrimo operatorius
 studentas& studentas::operator=(studentas&& other) noexcept {
     if (this != &other) {
-        var_ = std::move(other.var_);
-        pav_ = std::move(other.pav_);
+        Zmogus::operator=(std::move(other));
+
         paz_ = std::move(other.paz_);
         egz_ = other.egz_;
         rez_ = other.rez_;
@@ -83,21 +80,11 @@ studentas& studentas::operator=(studentas&& other) noexcept {
 
 // Destruktorius
 studentas::~studentas() {
-    var_.clear();
-    pav_.clear();
     paz_.clear();
 }
 
 
 // Get'eriai
-
-const std::string& studentas::var() const {
-    return var_;
-}
-
-const std::string& studentas::pav() const {
-    return pav_;
-}
 
 const std::vector<int>& studentas::paz() const {
     return paz_;
@@ -201,8 +188,8 @@ std::istream& operator>>(std::istream& is, studentas& s) {
     int egz = paz.back();
     paz.pop_back();
 
-    s.var_ = var;
-    s.pav_ = pav;
+    s.nustatyti_varda(var);
+    s.nustatyti_pavarde(pav);
     s.paz_ = paz;
     s.egz_ = egz;
 
@@ -220,8 +207,8 @@ std::ostream& operator<<(std::ostream& os, const studentas& s) {
     char ankstesnis_uzpildymas = os.fill();
 
     os << std::left
-       << std::setw(15) << s.var_ << "|"
-       << std::setw(15) << s.pav_ << "|"
+       << std::setw(15) << s.var() << "|"
+       << std::setw(15) << s.pav() << "|"
        << std::setw(17) << std::fixed
        << std::setprecision(2) << s.rez_ << "|"
        << std::setw(17) << s.rez_med_;
