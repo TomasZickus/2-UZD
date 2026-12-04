@@ -275,3 +275,7 @@ Taigi, perdengti įvesties ir išvesties operatoriai naudojami ne tik atskirai, 
 <img width="1047" height="216" alt="image" src="https://github.com/user-attachments/assets/9bb2cec7-a93e-4ef2-959b-8ea0941e83ca" />
 
 *Bandymas sukurti abstrakčios bazinės klasės objektą (demonstracija)*
+
+<img width="595" height="377" alt="image" src="https://github.com/user-attachments/assets/06ec65c2-1a65-4a3b-8fec-ecb2fc897abe" />
+
+*Sėkmingai išlaikytas trejų metodų taisyklės (Rule of Three) palaikymas*
