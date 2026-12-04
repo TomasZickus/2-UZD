@@ -212,3 +212,52 @@ Class atveju sparčiausias veikimas abiejų dydžių failams gautas naudojant O2
 Abiejų realizacijų atveju mažiausio dydžio .exe failai gauti naudojant O2;
 
 Vykdomųjų failų dydžiai visiems optimizavimo lygiams dirbant su class gavosi mažesni, negu su dirbant su struct.
+
+# v1.2 versija
+## Rule of Three ir įvesties / išvesties operatorių realizacija
+
+### Rule of Three metodų realizacija ir panaudojimas
+
+`studentas` klasėje realizuoti visi trys Rule of Three metodai: kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius.
+
+| Metodas | Paskirtis ir realizacija | Panaudojimas programoje |
+|---|---|---|
+| Kopijavimo konstruktorius | Sukuria naują objektą, nukopijuodamas kito `studentas` objekto duomenis. | Tiesiogiai demonstruojamas sukuriant `kopija(pradinis)`. Taip pat naudojamas kopijuojant studentus į kitus konteinerius, pvz., pirmojoje grupavimo strategijoje. |
+| Kopijavimo priskyrimo operatorius | Nukopijuoja vieno jau sukurto objekto duomenis į kitą egzistuojantį objektą. | Tiesiogiai demonstruojamas atliekant `priskirtas = pradinis`. |
+| Destruktorius | Išvalomi objekto tekstiniai duomenys ir pažymių vektorius. | Automatiškai iškviečiamas objektui baigus savo gyvavimo laiką, pvz., išeinant iš funkcijos ar objekto kūrimo srities. |
+
+Visų trijų metodų veikimas atskirai demonstruojamas pasirinkus pagrindiniame meniu 6 punktą – „Demonstruoti Rule of Three“. Demonstravimo metu sukuriamas pradinis objektas, atliekamas jo kopijavimas ir priskyrimas, o išėjus iš objektų kūrimo srities automatiškai iškviečiami jų destruktoriai.
+
+<img width="557" height="370" alt="Rule of Three demonstracija" src="https://github.com/user-attachments/assets/14802440-c70e-494c-834b-01860a72d9d7" />
+
+*Rule of Three demonstracija programos veikimo metu*
+
+Šie metodai nėra naudojami vien demonstravimo tikslais – kopijavimo konstruktorius ir destruktorius taip pat pasitelkiami įprasto programos vykdymo metu. Kopijavimo priskyrimo operatorius šiuo metu tiesiogiai panaudojamas demonstravimo metu.
+
+### Įvesties ir išvesties operatorių realizacija
+
+`studentas` klasei perdengti įvesties (`operator>>`) ir išvesties (`operator<<`) operatoriai. Jie leidžia patogiai nuskaityti bei išvesti `studentas` klasės objektų duomenis naudojant standartinius C++ srautus.
+
+| Operatorius | Paskirtis ir realizacija | Panaudojimas programoje |
+|---|---|---|
+| `operator>>` | Nuskaito studento vardą, pavardę, namų darbų ir egzamino pažymius. Taip pat patikrina įvestų pažymių tinkamumą ir apskaičiuoja galutinius rezultatus. | Naudojamas nuskaitant studentų duomenis iš tekstinio failo. |
+| `operator<<` | Išveda studento vardą, pavardę, galutinį vidurkį ir galutinį medianos rezultatą, tinkamai išlygiuodamas stulpelius. | Naudojamas išvedant studentų rezultatus į ekraną ir į rezultatų failus. |
+
+### Duomenų įvedimas ir išvedimas programoje
+
+Programoje realizuoti trys studentų duomenų įvedimo būdai:
+
+- **Rankinis įvedimas** – vartotojas pats įveda studento vardą, pavardę, namų darbų pažymius ir egzamino pažymį.
+- **Automatinis generavimas** – vartotojas pasirenka generuojamų namų darbų pažymių skaičių, o pažymiai ir egzamino rezultatas sugeneruojami atsitiktinai.
+- **Nuskaitymas iš failo** – studentų duomenys nuskaitomi iš pasirinkto tekstinio failo, naudojant perdengtą `operator>>`.
+
+Studentų rezultatai gali būti išvedami dviem būdais:
+
+- **Į ekraną** – studentų vardai, pavardės ir galutiniai rezultatai pateikiami tvarkingai išlygiuotoje lentelėje, naudojant perdengtą `operator<<`.
+- **Į failą** – studentai suskirstomi į dvi kategorijas, o jų rezultatai įrašomi į atskirus tekstinius failus, taip pat naudojant perdengtą `operator<<`.
+
+<img width="715" height="667" alt="image" src="https://github.com/user-attachments/assets/f63e6d64-3071-46b6-bc03-09e0839ea378" />
+
+*Rezultatų failo, sudaryto naudojant išvesties operatorių, fragmentas*
+
+Taigi, perdengti įvesties ir išvesties operatoriai naudojami ne tik atskirai, bet ir įprastame programos veikime, kai duomenys nuskaitomi iš failų arba išvedami į ekraną bei kitus failus.
