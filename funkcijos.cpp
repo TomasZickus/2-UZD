@@ -128,6 +128,13 @@ MatavimoLaikai apdoroti_faila_impl(
         studentai.push_back(std::move(A));
     }
 
+    // Patikrinama, ar skaitymas nenutrūko dėl netinkamų duomenų.
+    if (!fd.eof()) {
+        cout << "Failo duomenyse aptikta klaida: "
+             << failo_pavadinimas << "!\n";
+        return laikai;
+    }
+
     fd.close();
 
     auto pabaiga = laikrodis::now();
