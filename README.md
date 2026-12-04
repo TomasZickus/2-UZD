@@ -272,6 +272,11 @@ Taigi, perdengti įvesties ir išvesties operatoriai naudojami ne tik atskirai, 
 
 # v1.3 versija
 
+| Klasė | Paskirtis | Paveldėjimas | Pagrindiniai metodai |
+|---|---|---|---|
+| **Zmogus** | Abstrakti bazinė klasė, sauganti bendrus žmogaus duomenis – vardą ir pavardę. | Bazinė klasė. | `var()`, `pav()`, `nustatyti_varda()`, `nustatyti_pavarde()`, grynoji virtualioji funkcija `paskaiciuoti_rezultatus()`. |
+| **studentas** | Išvestinė klasė, sauganti studento duomenis – pažymius, egzamino įvertinimą ir galutinius rezultatus. | Paveldi klasę `Zmogus`. | `paz()`, `egz()`, `rez()`, `rez_med()`, `paskaiciuoti_rezultatus()`. Taip pat realizuoja kopijavimo ir perkėlimo konstruktorius, priskyrimo operatorius bei destruktorių. |
+
 <img width="1047" height="216" alt="image" src="https://github.com/user-attachments/assets/9bb2cec7-a93e-4ef2-959b-8ea0941e83ca" />
 
 *Bandymas sukurti abstrakčios bazinės klasės objektą (demonstracija)*
