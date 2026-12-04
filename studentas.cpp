@@ -4,6 +4,7 @@
 #include <utility>
 #include <sstream>
 #include <iomanip>
+#include <stdexcept>
 
 
 // Numatytoji konstruktoriaus realizacija
@@ -161,15 +162,35 @@ std::istream& operator>>(std::istream& is, studentas& s) {
 
     std::string var, pav;
     std::vector<int> paz;
-    int pazymys;
+    std::string token;
 
     if (!(iss >> var >> pav)) {
         is.setstate(std::ios::failbit);
         return is;
     }
 
-    while (iss >> pazymys)
+    // Nuskaitomi ir patikrinami visi pažymiai.
+    while (iss >> token) {
+        int pazymys;
+        std::size_t poz = 0;
+
+        try {
+            pazymys = std::stoi(token, &poz);
+        }
+        catch (const std::exception&) {
+            is.setstate(std::ios::failbit);
+            return is;
+        }
+
+        // Patikrinama, ar visas simbolių derinys yra skaičius
+        // ir ar pažymys priklauso 1–10 intervalui.
+        if (poz != token.size() || pazymys < 1 || pazymys > 10) {
+            is.setstate(std::ios::failbit);
+            return is;
+        }
+
         paz.push_back(pazymys);
+    }
 
     // Paskutinis įvestas pažymys laikomas egzamino pažymiu.
     if (paz.empty()) {
@@ -197,7 +218,7 @@ std::ostream& operator<<(std::ostream& os, const studentas& s) {
     std::ios::fmtflags ankstesnes_vl = os.flags();
     std::streamsize ankstesnis_tikslumas = os.precision();
     char ankstesnis_uzpildymas = os.fill();
- 
+
     os << std::left
        << std::setw(15) << s.var_ << "|"
        << std::setw(15) << s.pav_ << "|"
