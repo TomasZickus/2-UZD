@@ -131,7 +131,7 @@ MatavimoLaikai apdoroti_faila_impl(
     // Patikrinama, ar skaitymas nenutrūko dėl netinkamų duomenų.
     if (!fd.eof()) {
         cout << "Failo duomenyse aptikta klaida: "
-             << failo_pavadinimas << "!\n";
+            << failo_pavadinimas << "!\n";
         return laikai;
     }
 
@@ -175,24 +175,35 @@ MatavimoLaikai apdoroti_faila_impl(
 
             while (pradzia < pabaiga) {
 
-                if (pradzia->rez() < 5.0) {
+                // Ieškomas pirmasis vargšiukas iš pradžios.
+                while (pradzia < pabaiga && pradzia->rez() >= 5.0) {
                     ++pradzia;
                 }
-                else {
-                    --pabaiga;
 
-                    if (pradzia < pabaiga) {
-                        std::swap(*pradzia, *pabaiga);
-                        ++pradzia;
-                    }
+                // Ieškomas pirmasis kietiakas nuo galo.
+                while (pradzia < pabaiga && (pabaiga - 1)->rez() < 5.0) {
+                    --pabaiga;
+                }
+
+                // Jei rasti netinkamose vietose esantys elementai,
+                // jie sukeičiami vietomis.
+                if (pradzia < pabaiga) {
+                    --pabaiga;
+                    std::swap(*pradzia, *pabaiga);
+                    ++pradzia;
                 }
             }
 
-            while (pabaiga != studentai.end()) {
+            // Išsaugoma grupių riba prieš trinant vector elementus.
+            auto riba = pabaiga - studentai.begin();
+
+            // Vargšiukai perkeliami į atskirą konteinerį.
+            while (studentai.size() > static_cast<std::size_t>(riba)) {
                 vargsiukai.push_back(std::move(studentai.back()));
                 studentai.pop_back();
             }
         }
+        
         else {
 
             auto it = studentai.begin();
