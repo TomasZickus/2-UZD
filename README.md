@@ -269,3 +269,9 @@ Studentų rezultatai gali būti išvedami dviem būdais:
 *Rezultatų failo, sudaryto naudojant išvesties operatorių, fragmentas*
 
 Taigi, perdengti įvesties ir išvesties operatoriai naudojami ne tik atskirai, bet ir įprastame programos veikime, kai duomenys nuskaitomi iš failų arba išvedami į ekraną bei kitus failus.
+
+# v1.3 versija
+
+<img width="1047" height="216" alt="image" src="https://github.com/user-attachments/assets/9bb2cec7-a93e-4ef2-959b-8ea0941e83ca" />
+
+*Bandymas sukurti abstrakčios bazinės klasės objektą (demonstracija)*
