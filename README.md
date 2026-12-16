@@ -1,4 +1,4 @@
-# Programos v0.1 - v1.5 versijų release'ų aprašymas
+# Programos v0.1 - v2.0 versijų release'ų aprašymas
 **v0.1** – Duomenų nuskaitymas iš failo
 - Programa papildyta galimybe nuskaityti studentų duomenis iš tekstinio failo.
 - Studentai išvedami surūšiuoti pagal vardą arba pavardę, tvarkingai išlygiuojant rezultatų stulpelius.
@@ -41,6 +41,12 @@
 - Abstrakčiosios klasės demonstravimas – programoje pridėta demonstracija, parodanti, kad tiesiogiai sukurti `Zmogus` klasės objekto negalima.
 - Rule of Three palaikymas – išsaugoti v1.2 versijoje realizuoti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktoriai, pritaikant juos atnaujintai klasių struktūrai.
 - Programos funkcionalumo išsaugojimas – atnaujinta klasių struktūra, išlaikant ankstesnės v1.2 versijos programos veikimo logiką ir funkcionalumą.
+
+**v2.0** – Doxygen dokumentacijos parengimas
+
+- Doxygen dokumentavimas – prie `Zmogus` ir `studentas` klasių, jų konstruktorių, destruktorių, metodų ir operatorių pridedami specialūs dokumentavimo komentarai.
+- HTML dokumentacijos generavimas – naudojant Doxygen įrankį sugeneruojama programos klasių dokumentacija HTML formatu.
+- Dokumentacijos įkėlimas – sugeneruoti dokumentacijos failai įkeliami į atskirą `html` katalogą GitHub repozitorijoje.
 
 # Programos įdiegimas ir kompiliavimas
 
@@ -310,3 +316,19 @@ Taip pat realizuoti perkėlimo konstruktorius ir perkėlimo priskyrimo operatori
 <img width="595" height="377" alt="image" src="https://github.com/user-attachments/assets/06ec65c2-1a65-4a3b-8fec-ecb2fc897abe" />
 
 *Sėkmingai išlaikytas trejų metodų taisyklės (Rule of Three) palaikymas*
+
+# v2.0 versija
+## Doxygen dokumentacijos parengimas
+
+Programos klasių dokumentacija parengta naudojant **Doxygen** įrankį. Prie klasių ir jų metodų pridėti specialūs Doxygen komentarai, pagal kuriuos automatiškai sugeneruota HTML formato dokumentacija.
+
+Dokumentacijoje aprašytos pagrindinės programos klasės:
+
+| Klasė | Aprašymas |
+|---|---|
+| `Zmogus` | Abstrakčioji bazinė klasė, sauganti bendrus žmogaus duomenis – vardą ir pavardę. Aprašytas klasės konstruktorius, destruktorius, duomenų gavimo bei keitimo metodai ir grynoji virtualioji funkcija. |
+| `studentas` | Išvestinė klasė, paveldinti `Zmogus` klasę. Aprašyti konstruktoriai, destruktorius, kopijavimo ir perkėlimo operatoriai, duomenų gavimo metodai, rezultatų skaičiavimo funkcija bei įvesties ir išvesties operatoriai. |
+
+Dokumentacija sugeneruota HTML formatu. Visi sugeneruoti failai, reikalingi dokumentacijos peržiūrai, įkelti į atskirą `html` katalogą GitHub repozitorijoje.
+
+Norint peržiūrėti dokumentaciją, reikia atidaryti `html/index.html` failą interneto naršyklėje.
