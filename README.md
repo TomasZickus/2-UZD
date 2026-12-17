@@ -42,11 +42,13 @@
 - Rule of Three palaikymas – išsaugoti v1.2 versijoje realizuoti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktoriai, pritaikant juos atnaujintai klasių struktūrai.
 - Programos funkcionalumo išsaugojimas – atnaujinta klasių struktūra, išlaikant ankstesnės v1.2 versijos programos veikimo logiką ir funkcionalumą.
 
-**v2.0** – Doxygen dokumentacijos parengimas
+**v2.0** – Doxygen dokumentacijos ir Unit Testų realizacija
 
-- Doxygen dokumentavimas – prie `Zmogus` ir `studentas` klasių, jų konstruktorių, destruktorių, metodų ir operatorių pridedami specialūs dokumentavimo komentarai.
-- HTML dokumentacijos generavimas – naudojant Doxygen įrankį sugeneruojama programos klasių dokumentacija HTML formatu.
-- Dokumentacijos įkėlimas – sugeneruoti dokumentacijos failai įkeliami į atskirą `html` katalogą GitHub repozitorijoje.
+- Doxygen dokumentavimas – prie `Zmogus` ir `studentas` klasių bei jų metodų pridedami specialūs dokumentavimo komentarai.
+- HTML dokumentacijos generavimas – naudojant Doxygen įrankį sugeneruojama programos klasių dokumentacija HTML formatu ir įkeliama į atskirą `html` katalogą GitHub repozitorijoje.
+- Unit Testų realizacija – naudojant Google Test (GTest) karkasą sukuriami atskiri `studentas` klasės testai, tikrinantys konstruktorių veikimą, duomenų inicializavimą ir galutinių rezultatų skaičiavimą.
+- Testų integravimas – Google Test biblioteka automatiškai prijungiama prie projekto naudojant CMake `FetchContent` funkcionalumą. Testai kompiliuojami ir vykdomi atskirai nuo pagrindinės programos.
+- Testavimo rezultatai – sėkmingai įvykdomi visi keturi realizuoti Unit Testai (4/4).
 
 # Programos įdiegimas ir kompiliavimas
 
