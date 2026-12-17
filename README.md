@@ -73,6 +73,53 @@ cmake --build build
 
 5. Paleiskite sukurtą vykdomąjį failą (Windows aplinkoje – `build/programa.exe`).
 
+# Programos naudojimosi instrukcija
+
+Paleidus programą, pateikiamas pagrindinis meniu, kuriame galima pasirinkti vieną iš šešių veiksmų:
+
+1. **Įvesti pažymius ranka**
+   - Įvedamas studento vardas ir pavardė.
+   - Įvedami namų darbų pažymiai (sveikieji skaičiai nuo 1 iki 10). Programa leidžia įvesti tiek pažymių, kiek reikia.
+   - Įvedamas egzamino pažymys.
+   - Nurodoma, ar norima įvesti dar vieną studentą.
+   - Įvedus visus studentus, jų galutiniai rezultatai pagal vidurkį ir medianą pateikiami ekrane.
+
+2. **Generuoti pažymius atsitiktinai**
+   - Įvedamas studento vardas ir pavardė.
+   - Nurodomas norimas generuoti namų darbų pažymių skaičius.
+   - Programa atsitiktinai sugeneruoja namų darbų ir egzamino pažymius (nuo 1 iki 10).
+   - Parodomi sugeneruoti pažymiai.
+   - Galima pasirinkti, ar norima įvesti dar vieną studentą.
+   - Įvedus visus studentus, jų galutiniai rezultatai pateikiami ekrane.
+
+3. **Nuskaityti iš failo**
+   - Įvedamas tekstinio failo pavadinimas (arba kelias iki failo).
+   - Failo pirmoje eilutėje turi būti antraštė, o tolesnėse eilutėse – studentų duomenys: vardas, pavardė, namų darbų pažymiai ir paskutinis pažymys, laikomas egzamino įvertinimu.
+   - Duomenys nuskaitomi ir apskaičiuojami galutiniai rezultatai.
+   - Rezultatai pateikiami ekrane.
+
+4. **Sugeneruoti 5 failus ir juos apdoroti**
+   - Automatiškai sugeneruojami penki skirtingo dydžio studentų duomenų failai: su 1 000, 10 000, 100 000, 1 000 000 ir 10 000 000 įrašų.
+   - Kiekvienas failas apdorojamas naudojant `vector` ir `list` konteinerius bei pirmąją studentų grupavimo strategiją.
+   - Studentai suskirstomi į dvi grupes: „vargšiukus“ (galutinis vidurkis mažesnis nei 5) ir „kietiakius“ (galutinis vidurkis ne mažesnis nei 5).
+   - Kiekvienos grupės studentai surūšiuojami pagal galutinį rezultatą mažėjančia tvarka.
+   - Grupavimo rezultatai įrašomi į atskirus tekstinius failus, o ekrane pateikiami atskirų apdorojimo etapų ir bendras veikimo laikai.
+
+5. **Atlikti spartos testus su esamais failais**
+   - Pirmiausia pasirenkama viena iš trijų studentų grupavimo strategijų:
+     - **1 strategija** – studentai kopijuojami į du atskirus konteinerius.
+     - **2 strategija** – studentai perkeliami į atitinkamus konteinerius, pašalinant juos iš pradinio konteinerio.
+     - **3 strategija** – optimizuota pirmosios strategijos realizacija, naudojant `std::remove_copy_if` (taikoma tik `vector`).
+   - Pasirenkamas vienas iš penkių esamų duomenų failų arba visi failai paeiliui.
+   - Kiekvienas pasirinktas bandymas atliekamas tris kartus, apskaičiuojant vidutinius veikimo laikus.
+   - Ekrane pateikiami nuskaitymo, grupavimo, rūšiavimo, išvedimo ir bendri laikai. Pirmosios ir antrosios strategijų atveju rezultatai pateikiami atskirai `vector` ir `list` konteineriams.
+
+6. **Demonstruoti Rule of Three**
+   - Pateikiama demonstracija, kurioje parodomas kopijavimo konstruktoriaus, kopijavimo priskyrimo operatoriaus ir destruktoriaus veikimas.
+   - Sukuriamas pradinis studento objektas, nukopijuojamas jo turinys ir priskiriamas kitam objektui.
+   - Pateikiama informacija apie atliktas operacijas ir automatinį objektų sunaikinimą.
+
+**Pastaba:** pasirinkus bet kurią meniu parinktį, atliekamas atitinkamas veiksmas, po kurio programa baigiama. Norint atlikti kitą veiksmą, programą reikia paleisti iš naujo.
 
 # v1.0 versija
 ## Spartos testavimas, taikant skirtingas grupavimo strategijas
