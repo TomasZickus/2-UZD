@@ -362,4 +362,8 @@ ctest --test-dir build --output-on-failure
 
 Testavimo metu visi keturi realizuoti testai buvo sėkmingi – **100 % testų praėjo, klaidų nenustatyta (4/4)**.
 
+<img width="755" height="301" alt="image" src="https://github.com/user-attachments/assets/eab31631-cda4-4c22-a44c-92cdb57b191b" />
+
+*Google Test karkasu atliktų Unit Testų rezultatai*
+
 Taigi, Unit Testai leidžia automatiškai patikrinti atskirų `studentas` klasės funkcionalumo dalių teisingumą, nepriklausomai nuo pagrindinės programos vykdymo.
