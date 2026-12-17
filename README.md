@@ -332,3 +332,34 @@ Dokumentacijoje aprašytos pagrindinės programos klasės:
 Dokumentacija sugeneruota HTML formatu. Visi sugeneruoti failai, reikalingi dokumentacijos peržiūrai, įkelti į atskirą `html` katalogą GitHub repozitorijoje.
 
 Norint peržiūrėti dokumentaciją, reikia atidaryti `html/index.html` failą interneto naršyklėje.
+
+## Unit Testų realizacija ir testavimas
+
+Programoje realizuoti **Unit Testai**, naudojant **Google Test** (GTest) karkasą. Testai aprašyti atskirame `tests/StudentasTest.cpp` faile ir skirti `studentas` klasės veikimui tikrinti.
+
+### Testuojami atvejai
+
+Realizuoti keturi testai, apimantys pagrindinius klasės veikimo atvejus:
+
+| Testas | Tikrinamas funkcionalumas |
+|---|---|
+| `NumatytasisKonstruktorius` | Tikrinama, ar sukūrus objektą numatytuoju konstruktoriumi visi duomenys ir rezultatai turi numatytąsias reikšmes. |
+| `ParametrizuotasKonstruktorius` | Tikrinama, ar parametrizuotas konstruktorius tinkamai priskiria vardą, pavardę, pažymius ir egzamino įvertinimą. |
+| `RezultatuSkaiciavimas` | Tikrinamas galutinių rezultatų apskaičiavimas pagal pažymių vidurkį ir medianą bei egzamino įvertinimą. |
+| `TusciasPazymiuSarasas` | Tikrinama, ar rezultatai teisingai apskaičiuojami tuo atveju, kai studentas neturi namų darbų pažymių. |
+
+### Testų paleidimas ir rezultatai
+
+Google Test biblioteka automatiškai atsisiunčiama ir prijungiama prie projekto naudojant CMake `FetchContent` funkcionalumą. Testų vykdomasis failas sukuriamas atskirai nuo pagrindinės programos.
+
+Norint sukompiliuoti ir paleisti testus, terminale, atidarius projekto katalogą, vykdomos šios komandos:
+
+```bash
+cmake -G "MinGW Makefiles" -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Testavimo metu visi keturi realizuoti testai buvo sėkmingi – **100 % testų praėjo, klaidų nenustatyta (4/4)**.
+
+Taigi, Unit Testai leidžia automatiškai patikrinti atskirų `studentas` klasės funkcionalumo dalių teisingumą, nepriklausomai nuo pagrindinės programos vykdymo.
