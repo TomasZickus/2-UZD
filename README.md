@@ -1,32 +1,38 @@
 # Programos v0.1 - v2.0 versijų release'ų aprašymas
-**v0.1** – Duomenų nuskaitymas iš failo
+
+## v0.1 – Duomenų nuskaitymas iš failo
+
 - Programa papildyta galimybe nuskaityti studentų duomenis iš tekstinio failo.
 - Studentai išvedami surūšiuoti pagal vardą arba pavardę, tvarkingai išlygiuojant rezultatų stulpelius.
 
-**v0.2** – Studentų skirstymas ir programos spartos analizė
+## v0.2 – Studentų skirstymas ir programos spartos analizė
+
 - Sukuriami skirtingo dydžio studentų duomenų failai (nuo 1 000 iki 10 000 000 įrašų).
 - Studentai suskirstomi į dvi kategorijas pagal galutinį balą: mažiau nei 5 ir ne mažiau nei 5.
 - Atliekamas programos spartos tyrimas: matuojamas failų kūrimo, duomenų nuskaitymo, studentų skirstymo ir rezultatų įrašymo laikas.
 - Atliekamas kodo reorganizavimas, naudojant atskirus .h ir .cpp failus.
 
-**v0.3** – vector ir list konteinerių spartos palyginimas
+## v0.3 – vector ir list konteinerių spartos palyginimas
+
 - Palyginamas programos veikimo greitis naudojant std::vector ir std::list konteinerius.
 - Atliekami papildomi studentų skirstymo ir duomenų įrašymo į failus spartos matavimai.
 - Tyrimo rezultatai aprašomi README.md faile.
 
-**v1.0** – Studentų skirstymo optimizavimas ir galutinė 1 užduoties programos versija
+## v1.0 – Studentų skirstymo optimizavimas ir galutinė 1 užduoties programos versija
+
 - Ištiriamos ir palyginamos trys studentų skirstymo į kategorijas strategijos, naudojant vector ir list.
 - Pritaikomi efektyvesni standartinės bibliotekos algoritmai, siekiant optimizuoti skirstymą naudojant vector.
 - Parengiama galutinė tvarkinga GitHub repozitorija, išsamus README.md, naudojimosi ir diegimo instrukcijos bei CMakeLists.txt arba Makefile.
 
-**v1.1** – Perėjimas nuo struct prie class ir programos spartos palyginimas
+## v1.1 – Perėjimas nuo struct prie class ir programos spartos palyginimas
+
 - Studentų duomenų struktūra struct pakeičiama į class, pritaikant objektinio programavimo principus: inkapsuliaciją, konstruktorius, destruktorių, geterius ir seterius.
 - Atnaujinamas programos kodas, pritaikant jį darbui su naujo tipo Studentas klasės objektais.
 - Palyginama ankstesnės (struct) ir naujosios (class) programos versijų veikimo sparta, naudojant tą patį konteinerį, efektyviausią studentų skirstymo strategiją ir 100 000 bei 1 000 000 įrašų failus.
 - Atliekama eksperimentinė analizė, naudojant skirtingus kompiliatoriaus optimizavimo lygius (-O1, -O2, -O3), matuojant programos veikimo laiką ir vykdomųjų .exe failų dydžius.
 - Gauti tyrimų rezultatai pateikiami ir pakomentuojami README.md faile. Parengiama nauja repozitorija, išsaugant ankstesnio darbo Git istoriją, ir sukuriamas v1.1 leidimas (release).
 
-**v1.2** - Rule of Three ir įvesties / išvesties operatorių realizacija
+## v1.2 - Rule of Three ir įvesties / išvesties operatorių realizacija
 
 - Rule of Three – realizuoti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius. Taip pat atskirai realizuoti ir perkėlimo konstruktorius bei perkėlimo priskyrimo operatorius.
 - Metodų demonstravimas – meniu pridėta atskira parinktis, leidžianti pademonstruoti kopijavimo konstruktoriaus, kopijavimo priskyrimo operatoriaus ir destruktoriaus veikimą.
@@ -34,7 +40,7 @@
 - Išvesties operatorius – realizuotas studento duomenų išvedimas į ekraną ir rezultatų failus, tvarkingai išlygiuojant rezultatus.
 - Programos atnaujinimas – pritaikyti nauji operatoriai ir perkėlimo metodai įprastame programos veikime, įskaitant duomenų nuskaitymą, perkėlimą į konteinerius ir rezultatų įrašymą į failus.
 
-**v1.5** – Abstrakčiosios klasės ir paveldėjimo realizacija
+## v1.5 – Abstrakčiosios klasės ir paveldėjimo realizacija
 
 - Abstrakčioji bazinė klasė – sukurta abstrakti `Zmogus` klasė, sauganti bendrus žmogaus duomenis: vardą ir pavardę. Abstraktumas užtikrinamas grynąja virtualiąja funkcija `paskaiciuoti_rezultatus()`.
 - Paveldėjimas – sukurta išvestinė `studentas` klasė, paveldinti `Zmogus` klasės savybes ir papildomai sauganti studento pažymius bei galutinius rezultatus.
@@ -42,7 +48,7 @@
 - Rule of Three palaikymas – išsaugoti v1.2 versijoje realizuoti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktoriai, pritaikant juos atnaujintai klasių struktūrai.
 - Programos funkcionalumo išsaugojimas – atnaujinta klasių struktūra, išlaikant ankstesnės v1.2 versijos programos veikimo logiką ir funkcionalumą.
 
-**v2.0** – Doxygen dokumentacijos ir Unit Testų realizacija
+## v2.0 – Doxygen dokumentacijos ir Unit Testų realizacija
 
 - Doxygen dokumentavimas – prie `Zmogus` ir `studentas` klasių bei jų metodų pridedami specialūs dokumentavimo komentarai.
 - HTML dokumentacijos generavimas – naudojant Doxygen įrankį sugeneruojama programos klasių dokumentacija HTML formatu ir įkeliama į atskirą `html` katalogą GitHub repozitorijoje.
@@ -62,13 +68,17 @@ Programai sukompiliuoti reikalingi:
 3. Sukurkite kompiliavimo aplanką ir paruoškite projektą:
 
 ```bash
+
 cmake -S . -B build
+
 ```
 
 4. Sukompiliuokite programą:
 
 ```bash
+
 cmake --build build
+
 ```
 
 5. Paleiskite sukurtą vykdomąjį failą (Windows aplinkoje – `build/programa.exe`).
@@ -122,12 +132,15 @@ Paleidus programą, pateikiamas pagrindinis meniu, kuriame galima pasirinkti vie
 **Pastaba:** pasirinkus bet kurią meniu parinktį, atliekamas atitinkamas veiksmas, po kurio programa baigiama. Norint atlikti kitą veiksmą, programą reikia paleisti iš naujo.
 
 # v1.0 versija
+
 ## Spartos testavimas, taikant skirtingas grupavimo strategijas
 
 #### Testavimo sistemos parametrai (prieš atliekant visus testus)
 
 <img width="1315" height="867" alt="CPU_2026_11_05" src="https://github.com/user-attachments/assets/889b1e1f-2c9f-4633-b6ca-cedf1fa84b04" />
+
 <img width="1311" height="891" alt="RAM_2026_11_05" src="https://github.com/user-attachments/assets/596f93d8-e849-4989-b4f6-11d68defc174" />
+
 <img width="1310" height="877" alt="SSD_2026_11_05" src="https://github.com/user-attachments/assets/164b4dbf-5dd2-408c-9074-7f837f3ccdbe" />
 
 Iš pradžių sparta buvo testuojama tik pagal 1 ir 2 strategijas (viena po kitos), siekiant palyginti kuri iš jų greitesnė, kad būtų galima nuspręsti, į kurią iš jų vėliau įtraukti 3 strategijos metodus.
@@ -196,8 +209,8 @@ Kadangi 1 strategija veikia sparčiau, tai pagal instrukcijos reikalavimus 3 str
 
 **Išvada iš 1 ir 3 strategijų palyginimo:** std::remove_copy_if šiuo atveju nepaspartino grupavimo. Didesniuose failuose 3 strategija buvo lėtesnė. Tikėtina, kad tam įtakos turėjo du perėjimai per pradinį konteinerį, lyginant su vienu perėjimu 1 strategijoje.
 
-
 # v1.1 versija
+
 ## 1 strategijos veikimo spartos palyginimas ant vector, taikant struct ir class
 
 Buvo palyginta programos veikimo sparta pagal **struct** ir **class**, taikant praeitoje užduoties dalyje (v1.0) nustatytą greičiausią (1-ąją) strategiją. Naudotas vienas konkretus konteineris - vector. Palyginimas atliktas su 100 tūkst. ir 1 mln. įrašų failais, kaip reikalaujama instrukcijoje.
@@ -231,6 +244,7 @@ Eksperimento sąlygos: Visi bandymai atlikti naudojant std::vector konteinerį i
 **Struct realizacija**
 
 100 000 įrašų failas:
+
 | Optimizavimo lygis | Nuskaitymas (s) | Grupavimas (s) | Rūšiavimas (s) | Išvedimas (s) | Bendras laikas (s) |
 |---|---:|---:|---:|---:|---:|
 | O1 | 0.30592 | 0.02664 | 0.04050 | 0.34826 | 0.72132 |
@@ -238,6 +252,7 @@ Eksperimento sąlygos: Visi bandymai atlikti naudojant std::vector konteinerį i
 | O3 | 0.19815 | 0.03133 | 0.02794 | 0.23729 | 0.49471 |
 
 1 000 000 įrašų failas:
+
 | Optimizavimo lygis | Nuskaitymas (s) | Grupavimas (s) | Rūšiavimas (s) | Išvedimas (s) | Bendras laikas (s) |
 |---|---:|---:|---:|---:|---:|
 | O1 | 2.33725 | 0.21954 | 0.38021 | 2.29916 | 5.23615 |
@@ -245,6 +260,7 @@ Eksperimento sąlygos: Visi bandymai atlikti naudojant std::vector konteinerį i
 | O3 | 1.33876 | 0.20630 | 0.35567 | 2.04976 | 3.95049 |
 
 Vykdomųjų failų dydžiai:
+
 | Optimizavimo lygis | EXE failo dydis (kB) |
 |---|---:|
 | O1 | 186.08 |
@@ -254,6 +270,7 @@ Vykdomųjų failų dydžiai:
 **Class realizacija**
 
 100 000 įrašų failas:
+
 | Optimizavimo lygis | Nuskaitymas (s) | Grupavimas (s) | Rūšiavimas (s) | Išvedimas (s) | Bendras laikas (s) |
 |---|---:|---:|---:|---:|---:|
 | O1 | 0.28593 | 0.02327 | 0.03132 | 0.29817 | 0.63869 |
@@ -261,6 +278,7 @@ Vykdomųjų failų dydžiai:
 | O3 | 0.20613 | 0.02551 | 0.03571 | 0.31079 | 0.57814 |
 
 1 000 000 įrašų failas:
+
 | Optimizavimo lygis | Nuskaitymas (s) | Grupavimas (s) | Rūšiavimas (s) | Išvedimas (s) | Bendras laikas (s) |
 |---|---:|---:|---:|---:|---:|
 | O1 | 1.58691 | 0.22600 | 0.36510 | 2.12211 | 4.30012 |
@@ -268,6 +286,7 @@ Vykdomųjų failų dydžiai:
 | O3 | 1.46845 | 0.21716 | 0.38472 | 2.13742 | 4.20775 |
 
 Vykdomųjų failų dydžiai:
+
 | Optimizavimo lygis | EXE failo dydis (kB) |
 |---|---:|
 | O1 | 152.67 |
@@ -285,6 +304,7 @@ Abiejų realizacijų atveju mažiausio dydžio .exe failai gauti naudojant O2;
 Vykdomųjų failų dydžiai visiems optimizavimo lygiams dirbant su class gavosi mažesni, negu su dirbant su struct.
 
 # v1.2 versija
+
 ## Rule of Three ir įvesties / išvesties operatorių realizacija
 
 ### Rule of Three metodų realizacija ir panaudojimas
@@ -334,6 +354,7 @@ Studentų rezultatai gali būti išvedami dviem būdais:
 Taigi, perdengti įvesties ir išvesties operatoriai naudojami ne tik atskirai, bet ir įprastame programos veikime, kai duomenys nuskaitomi iš failų arba išvedami į ekraną bei kitus failus.
 
 # v1.5 versija
+
 ## Paveldėjimas ir abstrakčiosios klasės realizacija
 
 ### Klasių struktūra ir paveldėjimas
@@ -367,6 +388,7 @@ Taip pat realizuoti perkėlimo konstruktorius ir perkėlimo priskyrimo operatori
 *Sėkmingai išlaikytas trejų metodų taisyklės (Rule of Three) palaikymas*
 
 # v2.0 versija
+
 ## Doxygen dokumentacijos parengimas
 
 Programos klasių dokumentacija parengta naudojant **Doxygen** įrankį. Prie klasių ir jų metodų pridėti specialūs Doxygen komentarai, pagal kuriuos automatiškai sugeneruota HTML formato dokumentacija.
@@ -404,9 +426,11 @@ Google Test biblioteka automatiškai atsisiunčiama ir prijungiama prie projekto
 Norint sukompiliuoti ir paleisti testus, terminale, atidarius projekto katalogą, vykdomos šios komandos:
 
 ```bash
+
 cmake -G "MinGW Makefiles" -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
+
 ```
 
 Testavimo metu visi keturi realizuoti testai buvo sėkmingi – **100 % testų praėjo, klaidų nenustatyta (4/4)**.
